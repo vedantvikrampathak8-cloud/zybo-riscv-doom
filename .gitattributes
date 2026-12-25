@@ -1,0 +1,14 @@
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+*.tcl text eol=lf
+*.bin binary
+*.BIN binary
+*.elf binary
+*.img binary
+*.gif binary
+# keep the language bar about this project, not the code it runs
+sw/doom/** linguist-vendored
+tools/lib/** linguist-vendored
+boot/** linguist-vendored
+docs/** linguist-documentation

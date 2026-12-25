@@ -1,0 +1,16 @@
+# game data is not ours to distribute
+*.WAD
+*.wad
+# Vivado and simulation output
+vivado/prj_*/
+vivado/out_*/
+*.log
+*.jou
+.Xil/
+sim/obj/
+sim/out/
+sim/tests/bin/
+sim/riscv-tests/
+sw/build/
+sw/bench.bin
+__pycache__/

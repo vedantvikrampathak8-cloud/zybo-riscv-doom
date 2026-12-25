@@ -1,0 +1,18 @@
+name: tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  rtl:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator, Icarus and the RISC-V compiler
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq verilator iverilog gcc-riscv64-unknown-elf picolibc-riscv64-unknown-elf
+      - name: ISA tests, random programs, TMDS encoder
+        run: make -C sim test N=100 SEED=${{ github.run_number }}
+      - name: Build the Doom port
+        run: make -C sw OUT=ci

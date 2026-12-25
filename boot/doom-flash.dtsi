@@ -1,0 +1,13 @@
+/* The stock Zybo device trees enable the QSPI controller but do not describe the chip.
+ * One data line at 25 MHz: slow for this part, so it has plenty of margin. */
+&qspi {
+	num-cs = <1>;
+	flash@0 {
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <30000000>;
+		spi-tx-bus-width = <1>;
+		spi-rx-bus-width = <1>;
+		bootph-all;
+	};
+};
